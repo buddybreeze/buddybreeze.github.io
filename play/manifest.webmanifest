@@ -1,0 +1,37 @@
+{
+  "name": "Buddy Breeze",
+  "short_name": "Buddy Breeze",
+  "description": "A calm, cozy match-3 game with cute friends. No timer, no limits.",
+  "id": "/play/",
+  "start_url": "/play/",
+  "scope": "/play/",
+  "display": "fullscreen",
+  "orientation": "portrait",
+  "background_color": "#9fdcff",
+  "theme_color": "#9fdcff",
+  "categories": [
+    "games",
+    "entertainment"
+  ],
+  "lang": "en",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
