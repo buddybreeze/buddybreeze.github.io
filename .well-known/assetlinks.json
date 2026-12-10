@@ -1,1 +1,9 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "com.buddybreeze.app",
+        "sha256_cert_fingerprints": ["08:56:75:77:D2:8C:11:55:C5:AB:9D:AB:C3:A7:EA:9F:43:93:1D:98:06:06:FF:80:8C:CE:92:F6:F5:9E:26:98"]
+      }
+    }]
 
