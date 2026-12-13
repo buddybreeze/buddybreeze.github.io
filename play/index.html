@@ -332,7 +332,21 @@ function placeHC(){
   b.style.left=(offX+W/2)+'px';b.style.bottom='auto';
   const low=OH.pos==='FREE'?(offY+H/2>innerHeight/2):OH.pos[0]==='B';b.style.top=(low?Math.max(2,offY-16):Math.min(innerHeight-13,offY+H+5))+'px';
 }
-addEventListener('resize',()=>layout(true));
+addEventListener('resize',()=>{layout(true);clearTimeout(fitTm);fitTm=setTimeout(fitRows,700);});
+/* grow the board when the screen got taller than the rows it was built with (e.g. first played in a browser tab) */
+let fitTm=0;
+function rowsFit(){const top=(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--sat'))||0)+6,ah=innerHeight-top-8,cl=Math.min((innerWidth-4)/C,130);
+  let n=Math.max(8,Math.min(14,Math.floor(ah/cl)));if(ah-n*cl>cl*.3&&n<14)n++;return n;}
+function fitRows(){
+  if(!grid.length)return;if(busy||gest||drag){clearTimeout(fitTm);fitTm=setTimeout(fitRows,600);return;}
+  const n=rowsFit(),k=n-R;if(k<=0)return;
+  for(const row of grid)for(const t of row)if(t){t.r+=k;t.vr+=k;}
+  const add=[];for(let r=0;r<k;r++){const row=[];for(let c=0;c<C;c++){const t=mk(rnd(),r,c);t.g=0;t.delay=.1+r*.08+Math.random()*.2;row.push(t);add.push(t);}grid.splice(r,0,row);}
+  R=n;FILL=Math.round(R*C*.86);
+  let g=0;while(g++<200){const m=findMatches();const bad=add.filter(t=>m.has(t));if(!bad.length)break;bad.forEach(t=>t.t=rnd());}
+  buildRings();layout(true);hintPair=null;try{save();}catch(_){}
+}
+setTimeout(fitRows,1500);
 
 /* ---------- board logic ---------- */
 function findRuns(){
@@ -872,6 +886,7 @@ $('go').addEventListener('click',()=>{
   if(saved&&saved.lv===1&&saved.g&&saved.g[0]&&saved.g[0].length===C){R=saved.R||R;FILL=Math.round(R*C*.86);startLevel(1,false,saved);}
   else if(saved&&saved.lv){startLevel(1,false,null,saved.s||0);}
   else startLevel(1,true);
+  clearTimeout(fitTm);fitTm=setTimeout(fitRows,900);
 });
 // background board behind the card
 layout(false);buildBoard();for(const row of grid)for(const t of row){t.g=1;t.delay=0;}
